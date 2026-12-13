@@ -1,0 +1,66 @@
+@use '../abstracts' as *;
+
+// Система анімацій: appear, fade, slide
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(#{rem(24px)});
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(#{rem(-24px)});
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.anim {
+  &--appear {
+    @include animate(appear);
+  }
+
+  &--fade {
+    @include animate(fade, $duration-base * 2);
+  }
+
+  &--slide-up {
+    @include animate(slide-up);
+  }
+
+  &--slide-in {
+    @include animate(slide-in);
+  }
+}

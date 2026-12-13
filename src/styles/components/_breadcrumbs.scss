@@ -1,0 +1,25 @@
+@use '../abstracts' as *;
+
+.breadcrumbs {
+  margin-bottom: spacing(4);
+
+  &__list {
+    @include flex(row, flex-start, center, spacing(2));
+    flex-wrap: wrap;
+    @include font(14px);
+    color: var(--color-muted);
+  }
+
+  &__item:not(:last-child)::after {
+    content: '/';
+    margin-left: spacing(2);
+  }
+
+  &__link {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

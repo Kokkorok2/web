@@ -1,0 +1,26 @@
+@use 'sass:math';
+@use 'variables' as v;
+@use 'functions' as f;
+
+// Бонус: container / row / col з підтримкою gutters.
+// Gutter реалізовано через негативний margin у row та padding у col.
+
+@mixin grid-container($max: v.$container-max) {
+  width: 100%;
+  max-width: f.rem($max);
+  margin-inline: auto;
+  padding-inline: f.rem(16px);
+}
+
+@mixin grid-row($gutter: 16px) {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: calc(#{f.rem($gutter)} / -2);
+  row-gap: f.rem($gutter);
+}
+
+@mixin grid-col($span: 12, $columns: 12, $gutter: 16px) {
+  flex: 0 0 math.percentage(math.div($span, $columns));
+  max-width: math.percentage(math.div($span, $columns));
+  padding-inline: calc(#{f.rem($gutter)} / 2);
+}

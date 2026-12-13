@@ -1,0 +1,39 @@
+@use '../abstracts' as *;
+
+.courses-section {
+  &__header {
+    @include flex(row, space-between, baseline, spacing(4));
+    margin-bottom: spacing(5);
+  }
+
+  &__more {
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+// Сітка карток: 1 колонка / 2 / 4
+.cards-grid {
+  @include grid(1, spacing(4));
+
+  @include respond('tablet') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: spacing(5);
+  }
+
+  @include respond('desktop') {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: spacing(6);
+  }
+
+  // каскадна поява карток
+  &__item {
+    @include animate(appear);
+
+    @for $i from 1 through 8 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{($i - 1) * 60}ms;
+      }
+    }
+  }
+}

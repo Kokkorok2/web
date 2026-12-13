@@ -1,0 +1,41 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// Бонус: .grid-container / .grid-row / .grid-col-N з gutters
+.grid-container {
+  @include grid-container;
+}
+
+.grid-row {
+  @include grid-row(map.get($gutters, 'md'));
+
+  @each $name, $size in $gutters {
+    &--gutter-#{$name} {
+      @include grid-row($size);
+
+      > [class*='grid-col'] {
+        padding-inline: calc(#{rem($size)} / 2);
+      }
+    }
+  }
+}
+
+.grid-col {
+  @include grid-col(12, 12, map.get($gutters, 'md'));
+
+  @for $i from 1 through 12 {
+    &-#{$i} {
+      @include grid-col($i, 12, map.get($gutters, 'md'));
+    }
+  }
+
+  @each $name, $_ in $breakpoints {
+    @include respond($name) {
+      @for $i from 1 through 12 {
+        &-#{$name}-#{$i} {
+          @include grid-col($i, 12, map.get($gutters, 'md'));
+        }
+      }
+    }
+  }
+}

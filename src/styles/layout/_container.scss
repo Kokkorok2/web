@@ -1,0 +1,10 @@
+@use '../abstracts' as *;
+
+main {
+  @include container;
+  padding-block: spacing(6);
+
+  @include respond('desktop') {
+    padding-block: spacing(10);
+  }
+}

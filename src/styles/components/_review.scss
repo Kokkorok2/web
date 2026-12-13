@@ -1,0 +1,16 @@
+@use '../abstracts' as *;
+
+.review {
+  @include surface;
+  padding: spacing(4);
+
+  &__text {
+    font-style: italic;
+  }
+
+  &__author {
+    @include flex(row, space-between, center, spacing(2));
+    margin-top: spacing(3);
+    @include font(14px, 600);
+  }
+}

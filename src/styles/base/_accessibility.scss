@@ -1,0 +1,38 @@
+@use '../abstracts' as *;
+
+:focus-visible {
+  @include focus-ring;
+}
+
+.skip-link {
+  @include visually-hidden;
+
+  &:focus {
+    position: fixed;
+    top: spacing(2);
+    left: spacing(2);
+    z-index: 100;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: spacing(2) spacing(4);
+    clip-path: none;
+    background: var(--color-surface);
+    border-radius: $radius-sm;
+  }
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

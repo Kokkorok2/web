@@ -1,0 +1,45 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:color';
+@use 'variables' as v;
+
+// px -> rem
+@function rem($px, $base: v.$font-base) {
+  @if math.is-unitless($px) {
+    $px: $px * 1px;
+  }
+  @return math.div($px, $base) * 1rem;
+}
+
+// Колір із палітри
+@function color($name) {
+  @if not map.has-key(v.$palette, $name) {
+    @error 'Колір «#{$name}» відсутній у $palette';
+  }
+  @return map.get(v.$palette, $name);
+}
+
+// Змішування двох кольорів (color-mix)
+@function mix-color($first, $second, $weight: 50%) {
+  @return color.mix($first, $second, $weight);
+}
+
+@function tint($c, $weight: 80%) {
+  @return mix-color(#fff, $c, $weight);
+}
+
+@function shade($c, $weight: 20%) {
+  @return mix-color(#000, $c, $weight);
+}
+
+// Крок відступів: spacing(4) -> 1rem
+@function spacing($step) {
+  @return rem($step * v.$spacing-unit);
+}
+
+@function breakpoint($name) {
+  @if not map.has-key(v.$breakpoints, $name) {
+    @error 'Невідомий брейкпоінт «#{$name}»';
+  }
+  @return map.get(v.$breakpoints, $name);
+}

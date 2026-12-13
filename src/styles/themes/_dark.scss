@@ -1,0 +1,24 @@
+@use '../abstracts' as *;
+
+@mixin dark-tokens {
+  --color-primary: #{tint(color('primary'), 35%)};
+  --color-primary-hover: #{tint(color('primary'), 55%)};
+  --color-primary-soft: #{shade(color('primary'), 70%)};
+  --color-ink: #f3f4f6;
+  --color-muted: #9ca3af;
+  --color-surface: #1f2937;
+  --color-bg: #111827;
+  --color-line: #374151;
+  --color-focus: #{color('accent')};
+  --color-on-primary: #111827;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark-tokens;
+  }
+}
+
+:root[data-theme='dark'] {
+  @include dark-tokens;
+}

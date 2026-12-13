@@ -1,0 +1,23 @@
+@use '../abstracts' as *;
+
+.check-list {
+  @include flex(column, flex-start, stretch, spacing(2));
+
+  &__item {
+    position: relative;
+    padding-left: spacing(7);
+
+    &::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      @include flex(row, center, center);
+      width: rem(22px);
+      height: rem(22px);
+      @include font(13px, 700, 1);
+      color: var(--color-on-primary);
+      background: var(--color-success);
+      border-radius: 50%;
+    }
+  }
+}

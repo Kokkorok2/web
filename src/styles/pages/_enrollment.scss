@@ -1,0 +1,55 @@
+@use '../abstracts' as *;
+
+.page-header {
+  margin-bottom: spacing(6);
+
+  &__lead {
+    margin-top: spacing(2);
+    color: var(--color-muted);
+  }
+}
+
+.enrollment {
+  @include flex(column, flex-start, stretch, spacing(6));
+
+  @include respond('desktop') {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: spacing(10);
+  }
+
+  &__form {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__aside {
+    @include surface;
+    @include flex(column, flex-start, stretch, spacing(4));
+    padding: spacing(5);
+
+    @include respond('desktop') {
+      position: sticky;
+      top: spacing(20);
+      flex: 0 0 rem(380px);
+    }
+  }
+}
+
+.legal {
+  &__title {
+    margin-bottom: spacing(1);
+    @include font(14px, 600);
+  }
+
+  &__text {
+    @include font(13px);
+    color: var(--color-muted);
+  }
+
+  &:target {
+    @include animate(fade);
+    outline: 2px solid var(--color-primary);
+    outline-offset: spacing(2);
+  }
+}

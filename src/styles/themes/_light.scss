@@ -1,0 +1,17 @@
+@use '../abstracts' as *;
+
+:root {
+  --color-primary: #{color('primary')};
+  --color-primary-hover: #{shade(color('primary'), 20%)};
+  --color-primary-soft: #{tint(color('primary'), 90%)};
+  --color-accent: #{color('accent')};
+  --color-ink: #{color('ink')};
+  --color-muted: #{color('muted')};
+  --color-surface: #{color('surface')};
+  --color-bg: #{color('bg')};
+  --color-line: #{color('line')};
+  --color-success: #{color('success')};
+  --color-danger: #{color('danger')};
+  --color-focus: #{mix-color(color('primary'), #000, 70%)};
+  --color-on-primary: #fff;
+}

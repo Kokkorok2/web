@@ -1,0 +1,55 @@
+@use '../abstracts' as *;
+
+// Utility-класи для spacing: .m-4, .mt-2, .px-3 ... + варіанти для tablet / desktop
+$sides: (
+  '': '',
+  't': '-top',
+  'b': '-bottom',
+  'x': '-inline',
+  'y': '-block',
+);
+
+@mixin spacing-utilities($infix: '') {
+  @each $prop, $abbr in (margin: 'm', padding: 'p') {
+    @each $key, $suffix in $sides {
+      @each $step in $spacing-steps {
+        .#{$abbr}#{$key}#{$infix}-#{$step} {
+          #{$prop}#{$suffix}: spacing($step) !important;
+        }
+      }
+    }
+  }
+}
+
+@include spacing-utilities;
+
+@each $name, $_ in $breakpoints {
+  @include respond($name) {
+    @include spacing-utilities('-#{$name}');
+  }
+}
+
+// Visibility
+.is-hidden {
+  display: none !important;
+}
+
+.hide-mobile {
+  @media (max-width: #{breakpoint('tablet') - 1px}) {
+    display: none !important;
+  }
+}
+
+.hide-desktop {
+  @include respond('desktop') {
+    display: none !important;
+  }
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.text-muted {
+  color: var(--color-muted) !important;
+}

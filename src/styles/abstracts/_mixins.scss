@@ -1,0 +1,107 @@
+@use 'sass:map';
+@use 'variables' as v;
+@use 'functions' as f;
+
+// Медіа-запит: mobile-first
+@mixin respond($name) {
+  @media (min-width: f.breakpoint($name)) {
+    @content;
+  }
+}
+
+// Flex
+@mixin flex($direction: row, $justify: flex-start, $align: stretch, $gap: 0) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+// Grid з рівними колонками
+@mixin grid($columns: 1, $gap: f.spacing(4)) {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  gap: $gap;
+}
+
+// Контейнер з адаптивними відступами
+@mixin container($max: v.$container-max) {
+  width: 100%;
+  max-width: f.rem($max);
+  margin-inline: auto;
+  padding-inline: f.rem(map.get(v.$container-padding, 'mobile'));
+
+  @include respond('tablet') {
+    padding-inline: f.rem(map.get(v.$container-padding, 'tablet'));
+  }
+
+  @include respond('desktop') {
+    padding-inline: f.rem(map.get(v.$container-padding, 'desktop'));
+  }
+}
+
+// Типографіка
+@mixin font($size, $weight: 400, $line-height: 1.5) {
+  font-size: f.rem($size);
+  font-weight: $weight;
+  line-height: $line-height;
+}
+
+// Адаптивний заголовок: розмір для mobile / tablet / desktop
+@mixin heading($mobile, $tablet, $desktop, $weight: 700) {
+  font-size: f.rem($mobile);
+  font-weight: $weight;
+  line-height: 1.2;
+
+  @include respond('tablet') {
+    font-size: f.rem($tablet);
+  }
+
+  @include respond('desktop') {
+    font-size: f.rem($desktop);
+  }
+}
+
+@mixin focus-ring {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin transition($props: all, $duration: v.$duration-base) {
+  transition: $props $duration v.$ease;
+}
+
+// Картка-поверхня
+@mixin surface($radius: v.$radius-md) {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: $radius;
+}
+
+@mixin elevation($level: 1) {
+  @if $level == 1 {
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+  } @else if $level == 2 {
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  }
+}
+
+// Анімація за назвою keyframes
+@mixin animate($name, $duration: v.$duration-base, $delay: 0s) {
+  animation: $name $duration v.$ease $delay both;
+}

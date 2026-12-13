@@ -1,0 +1,21 @@
+@use '../abstracts' as *;
+
+.course-facts {
+  @include flex(column, flex-start, stretch, spacing(2));
+  margin-top: spacing(4);
+
+  &__row {
+    @include flex(row, space-between, baseline, spacing(4));
+    padding-block: spacing(2);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  &__term {
+    color: var(--color-muted);
+  }
+
+  &__value {
+    margin: 0;
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,66 @@
+@use '../abstracts' as *;
+
+.course-details {
+  &__header {
+    margin-bottom: spacing(6);
+  }
+
+  &__layout {
+    @include flex(column, flex-start, stretch, spacing(6));
+
+    @include respond('desktop') {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: spacing(10);
+    }
+  }
+
+  &__summary {
+    @include respond('desktop') {
+      position: sticky;
+      top: spacing(20);
+      flex: 0 0 rem(360px);
+    }
+  }
+
+  &__content {
+    @include flex(column, flex-start, stretch, spacing(8));
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.course-section {
+  &__title {
+    margin-bottom: spacing(3);
+  }
+}
+
+.instructor {
+  &__name {
+    @include font(18px, 600);
+  }
+
+  &__stats {
+    @include flex(row, flex-start, center, spacing(2) spacing(5));
+    flex-wrap: wrap;
+    margin-block: spacing(3);
+    color: var(--color-muted);
+  }
+}
+
+.reviews {
+  &__list {
+    @include grid(1, spacing(4));
+
+    @include respond('tablet') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__item:last-child:nth-child(odd) {
+    @include respond('tablet') {
+      grid-column: 1 / -1;
+    }
+  }
+}

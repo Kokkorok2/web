@@ -1,0 +1,409 @@
+{
+  "courses": [
+    {
+      "id": 1,
+      "slug": "python-for-beginners",
+      "title": "Python for Beginners",
+      "category": "development",
+      "level": "Beginner",
+      "price": 49,
+      "rating": 4.8,
+      "reviewsCount": 2400,
+      "duration": 12,
+      "likes": 128,
+      "instructorId": 1,
+      "description": "Master the fundamentals of Python programming from scratch. You will learn syntax, data structures, algorithms, and build real-world applications with hands-on practice.",
+      "learn": [
+        "Core Python syntax, variables, and data types",
+        "Working with lists, dictionaries, and loops",
+        "Functions, modules, and error handling",
+        "Object-Oriented Programming (OOP) basics",
+        "Working with files and external APIs"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "javascript-essentials",
+      "title": "JavaScript Essentials",
+      "category": "development",
+      "level": "Beginner",
+      "price": 59,
+      "rating": 4.7,
+      "reviewsCount": 1900,
+      "duration": 16,
+      "likes": 97,
+      "instructorId": 1,
+      "description": "Learn modern JavaScript from variables to asynchronous code and build interactive pages without frameworks.",
+      "learn": [
+        "ES2022 syntax and modules",
+        "Working with the DOM and events",
+        "Promises, async/await and fetch",
+        "Writing and debugging clean code"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "advanced-typescript-patterns",
+      "title": "Advanced TypeScript Patterns",
+      "category": "development",
+      "level": "Advanced",
+      "price": 89,
+      "rating": 4.6,
+      "reviewsCount": 640,
+      "duration": 14,
+      "likes": 54,
+      "instructorId": 1,
+      "description": "Go beyond basic types: generics, conditional types, mapped types and patterns for large codebases.",
+      "learn": [
+        "Generics and utility types",
+        "Conditional and mapped types",
+        "Type-safe API clients",
+        "Strict compiler settings in teams"
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "ui-ux-design-fundamentals",
+      "title": "UI/UX Design Fundamentals",
+      "category": "design",
+      "level": "Beginner",
+      "price": 45,
+      "rating": 4.9,
+      "reviewsCount": 3100,
+      "duration": 11,
+      "likes": 143,
+      "instructorId": 2,
+      "description": "Understand users, structure content and design clear interfaces with layout, colour and typography basics.",
+      "learn": [
+        "User research and personas",
+        "Wireframes and information architecture",
+        "Colour, contrast and typography",
+        "Usability testing basics"
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "figma-for-product-teams",
+      "title": "Figma for Product Teams",
+      "category": "design",
+      "level": "Intermediate",
+      "price": 55,
+      "rating": 4.8,
+      "reviewsCount": 1500,
+      "duration": 9,
+      "likes": 88,
+      "instructorId": 2,
+      "description": "Build components, auto layout and prototypes in Figma and hand them over to developers smoothly.",
+      "learn": [
+        "Components and variants",
+        "Auto layout and constraints",
+        "Interactive prototypes",
+        "Design handoff to developers"
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "design-systems-at-scale",
+      "title": "Design Systems at Scale",
+      "category": "design",
+      "level": "Advanced",
+      "price": 79,
+      "rating": 4.5,
+      "reviewsCount": 420,
+      "duration": 13,
+      "likes": 41,
+      "instructorId": 2,
+      "description": "Create and maintain a design system with tokens, documentation and governance across several products.",
+      "learn": [
+        "Design tokens and theming",
+        "Component API design",
+        "Documentation and adoption",
+        "Versioning and governance"
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "digital-marketing-basics",
+      "title": "Digital Marketing Basics",
+      "category": "marketing",
+      "level": "Beginner",
+      "price": 35,
+      "rating": 4.4,
+      "reviewsCount": 2100,
+      "duration": 8,
+      "likes": 64,
+      "instructorId": 3,
+      "description": "Get a clear picture of the digital marketing funnel: channels, budgets, content and measurement.",
+      "learn": [
+        "Marketing funnel and channels",
+        "Content and social media basics",
+        "Email campaigns",
+        "Reading simple reports"
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "seo-for-developers",
+      "title": "SEO for Developers",
+      "category": "marketing",
+      "level": "Intermediate",
+      "price": 49,
+      "rating": 4.6,
+      "reviewsCount": 980,
+      "duration": 7,
+      "likes": 59,
+      "instructorId": 3,
+      "description": "Technical SEO for developers: crawling, rendering, structured data and performance.",
+      "learn": [
+        "Crawling and indexing",
+        "Semantic HTML and structured data",
+        "Core Web Vitals",
+        "Monitoring with Search Console"
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "growth-analytics",
+      "title": "Growth Analytics",
+      "category": "marketing",
+      "level": "Advanced",
+      "price": 69,
+      "rating": 4.5,
+      "reviewsCount": 360,
+      "duration": 10,
+      "likes": 33,
+      "instructorId": 3,
+      "description": "Use product analytics, experiments and cohort analysis to find what makes users stay.",
+      "learn": [
+        "Event tracking plans",
+        "A/B testing and significance",
+        "Cohort and funnel analysis",
+        "Building a growth dashboard"
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "data-science-with-python",
+      "title": "Data Science with Python",
+      "category": "data-science",
+      "level": "Intermediate",
+      "price": 79,
+      "rating": 4.8,
+      "reviewsCount": 2700,
+      "duration": 20,
+      "likes": 171,
+      "instructorId": 4,
+      "description": "Explore, clean and visualise data with pandas and matplotlib, then train your first models.",
+      "learn": [
+        "pandas for data cleaning",
+        "Visualisation with matplotlib",
+        "Statistics you actually use",
+        "Training and evaluating models"
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "sql-for-data-analysis",
+      "title": "SQL for Data Analysis",
+      "category": "data-science",
+      "level": "Beginner",
+      "price": 45,
+      "rating": 4.7,
+      "reviewsCount": 2200,
+      "duration": 12,
+      "likes": 110,
+      "instructorId": 4,
+      "description": "Write queries that answer business questions: joins, aggregation, window functions and CTEs.",
+      "learn": [
+        "SELECT, WHERE and ORDER BY",
+        "Joins and aggregation",
+        "Window functions and CTEs",
+        "Query performance basics"
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "machine-learning-in-practice",
+      "title": "Machine Learning in Practice",
+      "category": "data-science",
+      "level": "Advanced",
+      "price": 99,
+      "rating": 4.9,
+      "reviewsCount": 1800,
+      "duration": 24,
+      "likes": 154,
+      "instructorId": 4,
+      "description": "Move from notebooks to production: feature engineering, model selection, deployment and monitoring.",
+      "learn": [
+        "Feature engineering",
+        "Model selection and tuning",
+        "Deploying models as services",
+        "Monitoring and drift detection"
+      ]
+    }
+  ],
+  "instructors": [
+    {
+      "id": 1,
+      "name": "Alex Morgan",
+      "title": "Lead Software Engineer & Educator",
+      "rating": 4.8,
+      "students": 15000,
+      "courses": 5,
+      "bio": "Alex has over 10 years of experience building scalable backend systems in Python and Go. Passionate about teaching practical programming to beginners without unnecessary jargon."
+    },
+    {
+      "id": 2,
+      "name": "Sofia Lindqvist",
+      "title": "Principal Product Designer",
+      "rating": 4.9,
+      "students": 9800,
+      "courses": 3,
+      "bio": "Sofia has led design teams at two SaaS startups and teaches how to turn rough ideas into clear, accessible interfaces."
+    },
+    {
+      "id": 3,
+      "name": "Marco Silva",
+      "title": "Growth Marketing Consultant",
+      "rating": 4.6,
+      "students": 7200,
+      "courses": 3,
+      "bio": "Marco helps technology companies find their first thousand customers using search, content and analytics."
+    },
+    {
+      "id": 4,
+      "name": "Irene Kovalenko",
+      "title": "Senior Data Scientist",
+      "rating": 4.8,
+      "students": 12400,
+      "courses": 3,
+      "bio": "Irene builds machine learning pipelines in production and explains statistics with real datasets instead of formulas on slides."
+    }
+  ],
+  "categories": [
+    {
+      "id": "development",
+      "name": "Development"
+    },
+    {
+      "id": "design",
+      "name": "Design"
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing"
+    },
+    {
+      "id": "data-science",
+      "name": "Data Science"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "courseId": 1,
+      "author": "Dmytro K.",
+      "rating": 5,
+      "text": "The lessons on APIs and dictionaries now help me automate daily tasks."
+    },
+    {
+      "id": 2,
+      "courseId": 1,
+      "author": "Anna B.",
+      "rating": 5,
+      "text": "Simple, practical, and beginner-friendly. Built my first script in just two weeks!"
+    },
+    {
+      "id": 3,
+      "courseId": 1,
+      "author": "Marcus R.",
+      "rating": 4.8,
+      "text": "An excellent foundation before learning Data Science."
+    },
+    {
+      "id": 4,
+      "courseId": 2,
+      "author": "Olena P.",
+      "rating": 4.7,
+      "text": "Finally understood promises and async code."
+    },
+    {
+      "id": 5,
+      "courseId": 2,
+      "author": "Tom H.",
+      "rating": 4.6,
+      "text": "Great pace, lots of small exercises."
+    },
+    {
+      "id": 6,
+      "courseId": 3,
+      "author": "Ihor V.",
+      "rating": 4.6,
+      "text": "Conditional types finally make sense."
+    },
+    {
+      "id": 7,
+      "courseId": 4,
+      "author": "Nina S.",
+      "rating": 5,
+      "text": "Clear structure and very useful feedback templates."
+    },
+    {
+      "id": 8,
+      "courseId": 4,
+      "author": "Paul D.",
+      "rating": 4.8,
+      "text": "The best intro to design thinking I found."
+    },
+    {
+      "id": 9,
+      "courseId": 5,
+      "author": "Katya L.",
+      "rating": 4.8,
+      "text": "Auto layout chapter saved me hours every week."
+    },
+    {
+      "id": 10,
+      "courseId": 7,
+      "author": "Leo M.",
+      "rating": 4.4,
+      "text": "Good overview for non-marketers."
+    },
+    {
+      "id": 11,
+      "courseId": 8,
+      "author": "Yuri T.",
+      "rating": 4.7,
+      "text": "Structured data section was worth the price alone."
+    },
+    {
+      "id": 12,
+      "courseId": 10,
+      "author": "Sara B.",
+      "rating": 4.9,
+      "text": "Real datasets and clear explanations."
+    },
+    {
+      "id": 13,
+      "courseId": 10,
+      "author": "Max W.",
+      "rating": 4.7,
+      "text": "Challenging but rewarding."
+    },
+    {
+      "id": 14,
+      "courseId": 11,
+      "author": "Julia F.",
+      "rating": 4.8,
+      "text": "Window functions explained better than anywhere else."
+    },
+    {
+      "id": 15,
+      "courseId": 12,
+      "author": "Oleh Z.",
+      "rating": 4.9,
+      "text": "Deployment module is excellent."
+    }
+  ],
+  "enrollments": []
+}

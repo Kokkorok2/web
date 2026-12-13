@@ -18,6 +18,12 @@
 @use 'components/facts';
 @use 'components/review';
 @use 'components/summary-table';
+@use 'components/course-media';
+@use 'components/filters';
+@use 'components/paginator';
+@use 'components/states';
+@use 'components/validation';
+@use 'components/like-button';
 @use 'pages/home';
 @use 'pages/courses';
 @use 'pages/course';

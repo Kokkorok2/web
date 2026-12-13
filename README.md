@@ -1,35 +1,32 @@
 # ITCourses
 
-Online IT Courses Catalog. Lab 3: SCSS, responsive layout, 7-1 architecture.
+Online IT Courses Catalog. Lab 4: JS interactivity and API (json-server).
 
-## Scripts
+## Run
 
-- `npm run dev` starts the dev server
-- `npm run build` builds to `dist`
-- `npm run lint` runs ESLint
+```bash
+npm install
+npm start        # json-server (http://localhost:3001) + Vite dev server
+```
+
+Separately: `npm run api` starts json-server with `db.json`, `npm run dev` starts Vite.
+The API address can be changed with `VITE_API_URL` (see `.env.example`).
+Other scripts: `npm run build`, `npm run lint`.
+
+## Features
+
+- Data from json-server through axios (`src/js/api/http.js`), nothing is hardcoded in JS.
+- Classes: `ItemService` / `CourseService`, `ListView`, `ItemView`, `Paginator`, `HashRouter`, `RequestCache`, `EnrollmentForm`, `LikeController`.
+- Courses page: search (`q`, debounced), filters by category and level, sorting, button pagination (8 per page).
+- State of the list lives in the URL: `courses.html#/list?q=python&category=development&sort=price-asc&page=2`.
+- Hash router without libraries: `#/list`, `#/item/1`. `course.html?id=1` shows the same details view.
+- Request cache (in-memory + localStorage, TTL 60 s, invalidated after POST/PATCH).
+- Loading, error (with retry) and empty states, toast notifications, `aria-live` regions.
+- Enrollment form: `required`, `pattern`, `minlength`, `maxlength`, `min`/`max`, custom messages, `aria-invalid`, focus on the first invalid field. Draft and sent enrollments are kept in localStorage, the enrollment is sent with POST to `/enrollments`.
+- Like button with optimistic UI: the counter changes immediately and is rolled back if PATCH fails (stop json-server to see it).
 
 ## Structure
 
-- `index.html`, `courses.html`, `course.html`, `enrollment.html` pages
-- `src/partials` EJS partials: head, header, footer, course card
-- `src/data/courses.js` data for templates
-- `public/images` webp and jpg images for `picture` and `srcset`
-- `src/styles` SCSS sources, entry point `main.scss` (imported in `src/js/main.js`)
-
-## Styles (7-1 + BEM)
-
-| Folder | Content |
-| --- | --- |
-| `abstracts` | variables (tokens, breakpoints), functions (`rem`, `color`, `mix-color`, `tint`, `shade`, `spacing`, `breakpoint`), mixins (`respond`, `flex`, `grid`, `container`, `font`, `heading`, `animate`, ...), custom grid system |
-| `base` | reset, typography, accessibility, animations, utilities, print |
-| `layout` | container, header, footer, custom grid (`grid-container`, `grid-row`, `grid-col-*`, gutters) |
-| `components` | button, form, card, breadcrumbs, lists, facts, review, summary table |
-| `pages` | home, courses, course, enrollment |
-| `themes` | light and dark theme as CSS custom properties |
-| `vendors` | minimal normalize |
-
-Breakpoints are mobile-first: base styles for 360...390px, `tablet` from 768px, `desktop` from 1280px.
-
-Extras: spacing and visibility utilities (`.mt-4`, `.px-tablet-6`, `.hide-mobile`), print styles,
-animations (`appear`, `fade`, `slide-up`, `slide-in`) with `prefers-reduced-motion` support,
-custom grid mixins with gutters (`grid-container`, `grid-row`, `grid-col`).
+- `db.json` courses, instructors, categories, reviews, enrollments
+- `src/js/api`, `services`, `router`, `views`, `forms`, `features`, `ui`, `pages`, entry `app.js`
+- `src/styles` SCSS (7-1), see Lab 3

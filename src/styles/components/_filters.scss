@@ -1,0 +1,33 @@
+@use '../abstracts' as *;
+
+.filters {
+  @include surface;
+  @include flex(column, flex-start, stretch, spacing(3));
+  margin-bottom: spacing(5);
+  padding: spacing(4);
+
+  @include respond('tablet') {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  @include respond('desktop') {
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  }
+
+  &__field--wide {
+    @include respond('tablet') {
+      grid-column: 1 / -1;
+    }
+
+    @include respond('desktop') {
+      grid-column: auto;
+    }
+  }
+}
+
+.courses-section__count {
+  @include font(14px);
+  color: var(--color-muted);
+}

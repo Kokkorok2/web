@@ -1,0 +1,61 @@
+@use '../abstracts' as *;
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.state {
+  @include surface;
+  @include flex(column, center, center, spacing(3));
+  padding: spacing(8) spacing(4);
+  text-align: center;
+  @include animate(fade);
+
+  &--error {
+    border-color: var(--color-danger);
+  }
+
+  &--success {
+    border-color: var(--color-success);
+  }
+
+  &__spinner {
+    width: rem(32px);
+    height: rem(32px);
+    border: 3px solid var(--color-line);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+.toast-region {
+  position: fixed;
+  right: spacing(4);
+  bottom: spacing(4);
+  left: spacing(4);
+  z-index: 50;
+  @include flex(column, flex-end, flex-end, spacing(2));
+  pointer-events: none;
+
+  @include respond('tablet') {
+    left: auto;
+    max-width: rem(380px);
+  }
+}
+
+.toast {
+  margin: 0;
+  padding: spacing(3) spacing(4);
+  color: #fff;
+  background: var(--color-ink);
+  border-radius: $radius-sm;
+  @include elevation(2);
+  @include animate(slide-up, $duration-fast);
+
+  &--error {
+    background: shade(color('danger'), 15%);
+  }
+}

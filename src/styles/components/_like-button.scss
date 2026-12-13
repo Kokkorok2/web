@@ -1,0 +1,30 @@
+@use '../abstracts' as *;
+
+.like-button {
+  @include flex(row, center, center, spacing(1));
+  position: relative;
+  z-index: 1;
+  min-height: rem(32px);
+  padding: spacing(1) spacing(2);
+  @include font(14px, 600);
+  color: var(--color-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  @include transition(color background-color border-color, $duration-fast);
+
+  &:hover {
+    border-color: var(--color-danger);
+  }
+
+  &[aria-pressed='true'] {
+    color: var(--color-danger);
+    background: tint(color('danger'), 90%);
+    border-color: var(--color-danger);
+  }
+
+  &[aria-busy='true'] {
+    opacity: 0.7;
+  }
+}

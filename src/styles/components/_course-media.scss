@@ -1,0 +1,25 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// Заглушка зображення курсу: градієнт за категорією + перша літера назви
+$category-colors: (
+  'development': #4f46e5,
+  'design': #be185d,
+  'marketing': #c2410c,
+  'data-science': #0f766e,
+);
+
+.course-card__media {
+  @include flex(row, center, center);
+}
+
+.course-card__initial {
+  @include font(56px, 700, 1);
+  color: rgb(255 255 255 / 0.9);
+}
+
+@each $name, $base in $category-colors {
+  .course-card__media--#{$name} {
+    background: linear-gradient(135deg, $base, shade($base, 35%));
+  }
+}

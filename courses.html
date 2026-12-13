@@ -3,19 +3,51 @@
 <head>
   <%- include('./src/partials/head', { title: 'All Courses', description: 'Browse all IT courses by category, level and price.' }) %>
 </head>
-<body>
+<body data-page="courses">
   <%- include('./src/partials/header', { current: 'courses' }) %>
-  <main id="main">
-    <section class="courses-section" aria-labelledby="all-courses-title">
+  <main id="main" data-courses-root>
+    <section class="courses-section" data-view="list" aria-labelledby="all-courses-title">
       <header class="courses-section__header">
         <h1 class="courses-section__title" id="all-courses-title" data-i18n="courses.title">All Courses</h1>
+        <p class="courses-section__count" data-count role="status"></p>
       </header>
-      <ul class="cards-grid">
-        <% courses.forEach((course) => { %>
-        <li class="cards-grid__item"><%- include('./src/partials/course-card', { course, headingLevel: 2 }) %></li>
-        <% }) %>
-      </ul>
+      <form class="filters" role="search" aria-label="Filter courses" data-filters>
+        <div class="field filters__field filters__field--wide">
+          <label class="field__label" for="filter-q">Search</label>
+          <input class="input" id="filter-q" name="q" type="search" placeholder="Search courses..." maxlength="100" autocomplete="off">
+        </div>
+        <div class="field filters__field">
+          <label class="field__label" for="filter-category">Category</label>
+          <select class="input" id="filter-category" name="category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="field filters__field">
+          <label class="field__label" for="filter-level">Level</label>
+          <select class="input" id="filter-level" name="level">
+            <option value="">All levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+        <div class="field filters__field">
+          <label class="field__label" for="filter-sort">Sort by</label>
+          <select class="input" id="filter-sort" name="sort">
+            <option value="popular">Most popular</option>
+            <option value="rating">Highest rated</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="title">Title A–Z</option>
+          </select>
+        </div>
+        <button class="button" type="button" data-reset>Reset filters</button>
+      </form>
+      <div data-status></div>
+      <ul class="cards-grid" data-list></ul>
+      <nav class="paginator" aria-label="Courses pagination" data-paginator></nav>
     </section>
+    <section data-view="item" aria-live="polite" hidden></section>
   </main>
   <%- include('./src/partials/footer') %>
   <script type="module" src="/src/js/main.js"></script>

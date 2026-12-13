@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('./src/partials/head', { title: 'Learn IT skills at your own pace', description: 'Online IT courses catalog: development, design, marketing and data science.' }) %>
+</head>
+<body>
+  <%- include('./src/partials/header', { current: 'home' }) %>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 class="hero__title" id="hero-title" data-i18n="home.title">Learn IT skills at your own pace</h1>
+      <form class="hero__search" role="search" action="courses.html" method="get">
+        <label class="visually-hidden" for="hero-search" data-i18n="search.label">Search courses</label>
+        <input class="input hero__input" id="hero-search" type="search" name="q" placeholder="Search courses..." data-i18n-placeholder="search.placeholder">
+        <button class="button button--primary hero__button" type="submit" data-i18n="home.explore">Explore courses</button>
+      </form>
+    </section>
+    <section class="courses-section" aria-labelledby="explore-title">
+      <header class="courses-section__header">
+        <h2 class="courses-section__title" id="explore-title" data-i18n="home.exploreTitle">Explore Courses</h2>
+        <a class="courses-section__more" href="courses.html" data-i18n="home.seeAll">See all <span aria-hidden="true">→</span></a>
+      </header>
+      <ul class="cards-grid">
+        <% courses.slice(0, 4).forEach((course) => { %>
+        <li class="cards-grid__item"><%- include('./src/partials/course-card', { course, headingLevel: 3 }) %></li>
+        <% }) %>
+      </ul>
+    </section>
+  </main>
+  <%- include('./src/partials/footer') %>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

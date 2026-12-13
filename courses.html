@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('./src/partials/head', { title: 'All Courses', description: 'Browse all IT courses by category, level and price.' }) %>
+</head>
+<body>
+  <%- include('./src/partials/header', { current: 'courses' }) %>
+  <main id="main">
+    <section class="courses-section" aria-labelledby="all-courses-title">
+      <header class="courses-section__header">
+        <h1 class="courses-section__title" id="all-courses-title" data-i18n="courses.title">All Courses</h1>
+      </header>
+      <ul class="cards-grid">
+        <% courses.forEach((course) => { %>
+        <li class="cards-grid__item"><%- include('./src/partials/course-card', { course, headingLevel: 2 }) %></li>
+        <% }) %>
+      </ul>
+    </section>
+  </main>
+  <%- include('./src/partials/footer') %>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

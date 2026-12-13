@@ -1,0 +1,25 @@
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__logo" href="index.html" aria-label="ITCourses home"><%= site.name %></a>
+    <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation" data-nav-toggle>
+      <span aria-hidden="true">☰</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-nav>
+      <ul class="site-nav__list site-nav__list--main">
+        <li class="site-nav__item"><a class="site-nav__link" href="courses.html" data-i18n="nav.allCourses"<%- current === 'courses' ? ' aria-current="page"' : '' %>>All Courses</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="enrollment.html" data-i18n="nav.myCourses"<%- current === 'enrollment' ? ' aria-current="page"' : '' %>>My Courses</a></li>
+      </ul>
+      <ul class="site-nav__list site-nav__list--categories">
+        <% categories.forEach((category) => { %>
+        <li class="site-nav__item"><a class="site-nav__link" href="courses.html?category=<%= category.id %>" data-i18n="nav.category.<%= category.id %>"><%= category.title %></a></li>
+        <% }) %>
+      </ul>
+      <form class="site-nav__search" role="search" action="courses.html" method="get">
+        <label class="visually-hidden" for="nav-search" data-i18n="search.label">Search courses</label>
+        <input class="site-nav__search-input" id="nav-search" type="search" name="q" placeholder="Search courses..." data-i18n-placeholder="search.placeholder">
+        <button class="site-nav__search-button" type="submit" aria-label="Search"><span aria-hidden="true">🔍</span></button>
+      </form>
+    </nav>
+  </div>
+</header>

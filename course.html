@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('./src/partials/head', { title: 'Python for Beginners', description: 'Master the fundamentals of Python programming from scratch with hands-on practice.' }) %>
+</head>
+<body>
+  <%- include('./src/partials/header', { current: 'courses' }) %>
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol class="breadcrumbs__list">
+        <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="courses.html" data-i18n="nav.allCourses">All Courses</a></li>
+        <li class="breadcrumbs__item" aria-current="page">Python for Beginners</li>
+      </ol>
+    </nav>
+    <article class="course-details" itemscope itemtype="https://schema.org/Course">
+      <header class="course-details__header">
+        <h1 class="course-details__title" itemprop="name">Python for Beginners</h1>
+        <meta itemprop="description" content="Master the fundamentals of Python programming from scratch. You will learn syntax, data structures, algorithms, and build real-world applications with hands-on practice.">
+        <meta itemprop="url" content="course.html?id=python-for-beginners">
+        <span itemprop="provider" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="<%= site.name %>"></span>
+      </header>
+      <div class="course-details__layout">
+        <aside class="course-details__summary" aria-label="Course summary">
+          <%- include('./src/partials/course-card', { course: courses[0], headingLevel: 2 }) %>
+          <dl class="course-facts">
+            <div class="course-facts__row"><dt class="course-facts__term" data-i18n="course.duration">Duration</dt><dd class="course-facts__value"><time itemprop="timeRequired" datetime="PT12H">12 hours</time></dd></div>
+            <div class="course-facts__row"><dt class="course-facts__term" data-i18n="course.level">Level</dt><dd class="course-facts__value" itemprop="educationalLevel">Beginner</dd></div>
+            <div class="course-facts__row"><dt class="course-facts__term" data-i18n="course.price">Price</dt><dd class="course-facts__value" itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="priceCurrency" content="USD"><data itemprop="price" value="49">$49</data></dd></div>
+            <div class="course-facts__row"><dt class="course-facts__term" data-i18n="course.rating">Rating</dt><dd class="course-facts__value" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating"><span itemprop="ratingValue">4.8</span> (<span itemprop="reviewCount">2400</span> reviews)<meta itemprop="bestRating" content="5"></dd></div>
+          </dl>
+        </aside>
+        <div class="course-details__content">
+          <section class="course-section" aria-labelledby="about-title">
+            <h2 class="course-section__title" id="about-title" data-i18n="course.about">About this course</h2>
+            <p class="course-section__text" data-i18n="course.aboutText">Master the fundamentals of Python programming from scratch. You will learn syntax, data structures, algorithms, and build real-world applications with hands-on practice.</p>
+          </section>
+          <section class="course-section" aria-labelledby="learn-title">
+            <h2 class="course-section__title" id="learn-title" data-i18n="course.learn">What you will learn</h2>
+            <ul class="check-list">
+              <li class="check-list__item" itemprop="teaches">Core Python syntax, variables, and data types</li>
+              <li class="check-list__item" itemprop="teaches">Working with lists, dictionaries, and loops</li>
+              <li class="check-list__item" itemprop="teaches">Functions, modules, and error handling</li>
+              <li class="check-list__item" itemprop="teaches">Object-Oriented Programming (OOP) basics</li>
+              <li class="check-list__item" itemprop="teaches">Working with files and external APIs</li>
+            </ul>
+          </section>
+          <section class="course-section instructor" aria-labelledby="instructor-title" itemprop="creator" itemscope itemtype="https://schema.org/Person">
+            <h2 class="course-section__title" id="instructor-title" data-i18n="course.instructor">Instructor</h2>
+            <p class="instructor__name"><span itemprop="name">Alex Morgan</span> · <span itemprop="jobTitle">Lead Software Engineer &amp; Educator</span></p>
+            <ul class="instructor__stats">
+              <li class="instructor__stat"><span aria-hidden="true">⭐</span> 4.8 Instructor Rating</li>
+              <li class="instructor__stat"><span aria-hidden="true">👥</span> 15,000+ Students</li>
+              <li class="instructor__stat"><span aria-hidden="true">📚</span> 5 Courses</li>
+            </ul>
+            <p class="instructor__bio" itemprop="description">Alex has over 10 years of experience building scalable backend systems in Python and Go. Passionate about teaching practical programming to beginners without unnecessary jargon.</p>
+          </section>
+          <section class="course-section reviews" aria-labelledby="reviews-title">
+            <h2 class="course-section__title" id="reviews-title" data-i18n="course.reviews">Student reviews</h2>
+            <ul class="reviews__list">
+              <% [
+                { author: 'Dmytro K.', rating: '5.0', text: 'The lessons on APIs and dictionaries now help me automate daily tasks.' },
+                { author: 'Anna B.', rating: '5.0', text: 'Simple, practical, and beginner-friendly. Built my first script in just two weeks!' },
+                { author: 'Marcus R.', rating: '4.8', text: 'An excellent foundation before learning Data Science.' }
+              ].forEach((review) => { %>
+              <li class="reviews__item">
+                <figure class="review" itemprop="review" itemscope itemtype="https://schema.org/Review">
+                  <blockquote class="review__text" itemprop="reviewBody"><%= review.text %></blockquote>
+                  <figcaption class="review__author">
+                    <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name"><%= review.author %></span></span>
+                    <span itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">(<span aria-hidden="true">⭐</span> <span itemprop="ratingValue"><%= review.rating %></span>)<meta itemprop="bestRating" content="5"></span>
+                  </figcaption>
+                </figure>
+              </li>
+              <% }) %>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <%- include('./src/partials/footer') %>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

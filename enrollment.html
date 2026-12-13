@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('./src/partials/head', { title: 'Enrollment', description: 'Enroll in an online IT course: choose a course, enter your details and confirm.' }) %>
+</head>
+<body>
+  <%- include('./src/partials/header', { current: 'enrollment' }) %>
+  <main id="main">
+    <header class="page-header">
+      <h1 class="page-header__title" data-i18n="enroll.title">Enrollment</h1>
+      <p class="page-header__lead" data-i18n="enroll.lead">Choose a course and tell us who you are. No payment is taken on this page.</p>
+    </header>
+    <div class="enrollment">
+      <section class="enrollment__form" aria-labelledby="form-title">
+        <h2 class="visually-hidden" id="form-title" data-i18n="enroll.formTitle">Enrollment form</h2>
+        <form class="form" action="enrollment.html#confirmation" method="get">
+          <fieldset class="form__group">
+            <legend class="form__legend" data-i18n="enroll.personal">Personal details</legend>
+            <div class="field">
+              <label class="field__label" for="full-name" data-i18n="enroll.name">Full name</label>
+              <input class="input field__input" id="full-name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required aria-describedby="full-name-hint">
+              <p class="field__hint" id="full-name-hint" data-i18n="enroll.nameHint">As it should appear on your certificate</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="email" data-i18n="enroll.email">Email</label>
+              <input class="input field__input" id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com" required aria-describedby="email-hint">
+              <p class="field__hint" id="email-hint" data-i18n="enroll.emailHint">We will send the access link here</p>
+            </div>
+          </fieldset>
+          <fieldset class="form__group">
+            <legend class="form__legend" data-i18n="enroll.courseLegend">Course</legend>
+            <div class="field">
+              <label class="field__label" for="course" data-i18n="enroll.course">Select a course</label>
+              <select class="input field__input" id="course" name="course" required>
+                <% courses.forEach((course) => { %>
+                <option value="<%= course.id %>"><%= course.title %> ($<%= course.price %>)</option>
+                <% }) %>
+              </select>
+            </div>
+            <fieldset class="form__group form__group--nested">
+              <legend class="form__legend" data-i18n="enroll.experience">Your experience</legend>
+              <div class="field field--inline">
+                <input class="field__radio" id="level-beginner" name="experience" type="radio" value="beginner" checked>
+                <label class="field__label" for="level-beginner" data-i18n="enroll.beginner">Beginner</label>
+              </div>
+              <div class="field field--inline">
+                <input class="field__radio" id="level-intermediate" name="experience" type="radio" value="intermediate">
+                <label class="field__label" for="level-intermediate" data-i18n="enroll.intermediate">Intermediate</label>
+              </div>
+              <div class="field field--inline">
+                <input class="field__radio" id="level-advanced" name="experience" type="radio" value="advanced">
+                <label class="field__label" for="level-advanced" data-i18n="enroll.advanced">Advanced</label>
+              </div>
+            </fieldset>
+          </fieldset>
+          <div class="field field--inline">
+            <input class="field__checkbox" id="accept-terms" name="terms" type="checkbox" required>
+            <label class="field__label" for="accept-terms"><span data-i18n="enroll.accept">I accept the</span> <a href="#terms" data-i18n="footer.terms">Terms of Service</a></label>
+          </div>
+          <button class="button button--primary form__submit" type="submit" data-i18n="enroll.submit">Confirm enrollment</button>
+        </form>
+      </section>
+      <aside class="enrollment__aside" aria-labelledby="summary-title">
+        <h2 class="enrollment__aside-title" id="summary-title" data-i18n="enroll.summary">Order summary</h2>
+        <table class="summary-table">
+          <caption class="visually-hidden">Selected course and total price</caption>
+          <thead>
+            <tr><th scope="col" data-i18n="enroll.colCourse">Course</th><th scope="col" data-i18n="enroll.colLevel">Level</th><th scope="col" data-i18n="enroll.colPrice">Price</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><%= courses[0].title %></th><td><%= courses[0].level %></td><td>$<%= courses[0].price %></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row" colspan="2" data-i18n="enroll.total">Total</th><td>$<%= courses[0].price %></td></tr>
+          </tfoot>
+        </table>
+        <section class="legal" id="terms" aria-labelledby="terms-title">
+          <h3 class="legal__title" id="terms-title" data-i18n="footer.terms">Terms of Service</h3>
+          <p class="legal__text">Courses are for personal learning. Access is granted after confirmation.</p>
+        </section>
+        <section class="legal" id="privacy" aria-labelledby="privacy-title">
+          <h3 class="legal__title" id="privacy-title" data-i18n="footer.privacy">Privacy Policy</h3>
+          <p class="legal__text">Your data is stored locally and is not shared with third parties.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <%- include('./src/partials/footer') %>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>
